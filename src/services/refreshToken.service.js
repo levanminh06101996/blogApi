@@ -33,9 +33,6 @@ const createRefreshToken = async (userId) => {
   const expiredAt = new Date(
     current.getTime() + REFRESH_TOKEN_EXPIRES_IN * 1000
   );
-  console.log("user:", userId);
-  console.log(token);
-  console.log(expiredAt);
   return await RefreshToken.create({
     user_id: userId,
     token: token,

@@ -23,7 +23,13 @@ const showPostBySlug = async (req, res) => {
 };
 
 const store = async (req, res) => {
-  const post = await postsService.create(req.body);
+  const userId = req.user.id;
+  console.log("requestUser", req.user.id);
+  const data = {
+    ...req.body,
+    userId,
+  };
+  const post = await postsService.create(data);
   response.success(res, 201, post);
 };
 

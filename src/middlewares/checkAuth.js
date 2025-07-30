@@ -1,5 +1,5 @@
 const response = require("@/utils/response");
-const { User, Post } = require("@/models");
+const { User, Post, Topic } = require("@/models");
 const jwtService = require("@/services/jwt.service");
 
 async function checkAuth(req, res, next) {
@@ -14,7 +14,22 @@ async function checkAuth(req, res, next) {
     const user = await User.findOne({
       // attributes: ["id", "email", "created_at"],
       where: { id: payload.userId },
-      include: "post",
+      include: [
+        {
+          model: Post,
+          as: "post",
+          include: [
+            {
+              model: User,
+              as: "user",
+            },
+            {
+              model: Topic,
+              as: "topics",
+            },
+          ],
+        },
+      ],
     });
 
     if (!user) {

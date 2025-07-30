@@ -84,6 +84,14 @@ module.exports = (sequelize, DataTypes) => {
         type: DataTypes.STRING(255),
         defaultValue: null,
       },
+      reset_token: {
+        type: DataTypes.STRING(255),
+        defaultValue: null,
+      },
+      reset_token_expires: {
+        type: DataTypes.DATE,
+        defaultValue: null,
+      },
       verified_at: {
         type: DataTypes.DATE,
         defaultValue: null,

@@ -155,8 +155,7 @@ const resetPassword = async (token, newPassword) => {
       },
     });
     console.log("user: ", user);
-    if (!user)
-      throw new Error("Token đặt lại mật khẩu không hợp lệ hoặc đã hết hạn");
+    if (!user) throw new Error("người dùng đổi lại mật khẩu không hợp lệ");
 
     await user.update({
       password: await hash(newPassword),

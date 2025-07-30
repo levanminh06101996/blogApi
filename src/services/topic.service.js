@@ -27,6 +27,10 @@ class TopicsService {
     const { rows: items, count: total } = await Topic.findAndCountAll({
       limit: 4,
       order: [["created_at", "DESC"]],
+      include: {
+        model: Post,
+        as: "posts",
+      },
     });
 
     return { items, total };

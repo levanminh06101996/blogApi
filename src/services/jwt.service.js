@@ -1,3 +1,25 @@
+const jwt = require("jsonwebtoken");
+const { JWT_SECRET, JWT_EXPIRES_IN, TOKEN_TYPE } = require("@/config/auth");
+
+const generateAccessToken = (userId, expiresIn = JWT_EXPIRES_IN) => {
+  const token = jwt.sign({ userId }, JWT_SECRET, { expiresIn });
+  console.log("token la :", token, "thoi han cua token", expiresIn);
+  return { access_token: token, token_type: TOKEN_TYPE, expires_in: expiresIn };
+};
+
+const verifyAccessToken = (token) => {
+  try {
+    const decoded = jwt.verify(token, JWT_SECRET);
+    console.log("Verified token:", decoded);
+    return decoded;
+  } catch (error) {
+    console.error("Token verification error:", error.message);
+    throw error;
+  }
+};
+
+module.exports = { generateAccessToken, verifyAccessToken };
+
 // const jwt = require("jsonwebtoken");
 // const { JWT_SECRET, JWT_EXPIRES_IN, TOKEN_TYPE } = require("@/config/auth");
 
@@ -31,25 +53,3 @@
 //   generateAccessToken,
 //   verifyAccessToken,
 // };
-
-const jwt = require("jsonwebtoken");
-const { JWT_SECRET, JWT_EXPIRES_IN, TOKEN_TYPE } = require("@/config/auth");
-
-const generateAccessToken = (userId, expiresIn = JWT_EXPIRES_IN) => {
-  const token = jwt.sign({ userId }, JWT_SECRET, { expiresIn });
-  console.log("Generated token:", token, "expires in:", expiresIn);
-  return { access_token: token, token_type: TOKEN_TYPE, expires_in: expiresIn };
-};
-
-const verifyAccessToken = (token) => {
-  try {
-    const decoded = jwt.verify(token, JWT_SECRET);
-    console.log("Verified token:", decoded);
-    return decoded;
-  } catch (error) {
-    console.error("Token verification error:", error.message);
-    throw error;
-  }
-};
-
-module.exports = { generateAccessToken, verifyAccessToken };
